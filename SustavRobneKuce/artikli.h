@@ -15,6 +15,7 @@ typedef struct {
 int generirajID();
 void obrisiArtikl();
 
+
 void dodajArtikl();
 void ispisiArtikle();
 

@@ -5,7 +5,9 @@ typedef enum {
 	IZLAZ = 0,
 	DODAJ = 1,
 	ISPIS = 2,
-	OBRISI = 3
+	OBRISI = 3,
+	AZURIRAJ = 4
+
 } Izbornik;
 
 int main() {
@@ -15,9 +17,10 @@ int main() {
 	do {
 
 		printf("\n===== ROBNA KUCA =====\n");
-		printf("1. Dodaj artikl\n");
+		printf("1. Dodaj artikl\n");	
 		printf("2. Ispisi artikle\n");
 		printf("3. Obrisi artikl\n");
+		printf("4. Azuriraj artikl\n");
 		printf("0. Izlaz\n");
 
 		printf("Odabir: ");
@@ -40,6 +43,9 @@ int main() {
 		case OBRISI:
 			obrisiArtikl();
 			break;
+		
+		case AZURIRAJ:
+			azurirajArtikl();
 
 		default:
 			printf("Neispravan unos!\n");

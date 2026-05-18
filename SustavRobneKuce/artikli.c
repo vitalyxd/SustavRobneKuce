@@ -3,6 +3,8 @@
 #include <string.h>
 #include "artikli.h"
 
+Artikl* artikli = NULL;
+int brojArtikala = 0;
 
 int generirajID() {
 
@@ -15,13 +17,7 @@ int generirajID() {
 	Artikl temp;
 	int zadnjiID = 0;
 
-	while (fscanf(fp,
-		"%d|%49[^|]|%f|%d|%29[^\n]\n",
-		&temp.id,
-		temp.naziv,
-		&temp.cijena,
-		&temp.kolicina,
-		temp.kategorija) == 5) {
+	while (fscanf(fp,"%d|%49[^|]|%f|%d|%29[^\n]\n", &temp.id, temp.naziv, &temp.cijena, &temp.kolicina, temp.kategorija) == 5) {
 
 		zadnjiID = temp.id;
 	}
@@ -58,12 +54,7 @@ void dodajArtikl() {
 	printf("Unesi kategoriju: ");
 	scanf(" %29[^\n]", novi.kategorija);
 
-	fprintf(fp, "%d|%s|%.2f|%d|%s\n",
-		novi.id,
-		novi.naziv,
-		novi.cijena,
-		novi.kolicina,
-		novi.kategorija);
+	fprintf(fp, "%d|%s|%.2f|%d|%s\n",novi.id, novi.naziv, novi.cijena, novi.kolicina, novi.kategorija);
 
 	fclose(fp);
 
@@ -81,17 +72,11 @@ void ispisiArtikle() {
 
 	Artikl p;
 
-	while (fscanf(fp,
-		"%d|%49[^|]|%f|%d|%29[^\n]\n",
-		&p.id,
-		p.naziv,
-		&p.cijena,
-		&p.kolicina,
-		p.kategorija) == 5) {
+	while (fscanf(fp,"%d|%49[^|]|%f|%d|%29[^\n]\n", &p.id, p.naziv, &p.cijena, &p.kolicina, p.kategorija) == 5) {
 
 		printf("\nID: %d", p.id);
 		printf("\nNaziv: %s", p.naziv);
-		printf("\nCijena: %.2f €", p.cijena);
+		printf("\nCijena: %.2f eur", p.cijena);
 		printf("\nKolicina: %d", p.kolicina);
 		printf("\nKategorija: %s\n", p.kategorija);
 	}
@@ -124,26 +109,14 @@ void obrisiArtikl() {
 
 	Artikl p;
 
-	while (fscanf(fp,
-		"%d|%49[^|]|%f|%d|%29[^\n]\n",
-		&p.id,
-		p.naziv,
-		&p.cijena,
-		&p.kolicina,
-		p.kategorija) == 5) {
+	while (fscanf(fp,"%d|%49[^|]|%f|%d|%29[^\n]\n",&p.id, p.naziv, &p.cijena, &p.kolicina, p.kategorija) == 5) {
 
 		if (p.id == idZaBrisanje) {
 			pronaden = 1;
 			continue;
 		}
 
-		fprintf(temp,
-			"%d|%s|%.2f|%d|%s\n",
-			p.id,
-			p.naziv,
-			p.cijena,
-			p.kolicina,
-			p.kategorija);
+		fprintf(temp,"%d|%s|%.2f|%d|%s\n",p.id, p.naziv, p.cijena, p.kolicina, p.kategorija);
 	}
 
 	fclose(fp);
@@ -158,4 +131,63 @@ void obrisiArtikl() {
 	else {
 		printf("Artikl nije pronaden!\n");
 	}
+}
+
+void azurirajArtikl() {
+
+	FILE* fp = fopen("artikli.txt", "r");
+	if (fp == NULL) {
+		perror("Greska kod otvaranja datoteke");
+		return;
+	}
+
+	FILE* temp = fopen("temp.txt", "w");
+	if (temp == NULL) {
+		perror("Greska kod kreiranja temp datoteke");
+		fclose(fp);
+		return;
+	}
+
+	int id;
+	int pronaden = 0;
+
+	printf("Unesi ID artikla za azuriranje: ");
+	scanf("%d", &id);
+
+	Artikl p;
+
+	while (fscanf(fp,"%d|%49[^|]|%f|%d|%29[^\n]\n",&p.id, p.naziv, &p.cijena, &p.kolicina, p.kategorija) == 5) {
+
+		if (p.id == id) {
+
+			pronaden = 1;
+
+			printf("\nArtikl pronaden! Unesi nove podatke:\n");
+
+			printf("Novi naziv: ");
+			scanf(" %49[^\n]", p.naziv);
+
+			printf("Nova cijena: ");
+			scanf("%f", &p.cijena);
+
+			printf("Nova kolicina: ");
+			scanf("%d", &p.kolicina);
+
+			printf("Nova kategorija: ");
+			scanf(" %29[^\n]", p.kategorija);
+		}
+
+		fprintf(temp,"%d|%s|%.2f|%d|%s\n", p.id, p.naziv, p.cijena, p.kolicina, p.kategorija);
+	}
+
+	fclose(fp);
+	fclose(temp);
+
+	remove("artikli.txt");
+	rename("temp.txt", "artikli.txt");
+
+	if (pronaden)
+		printf("\nArtikl uspjesno azuriran!\n");
+	else
+		printf("\nArtikl nije pronaden!\n");
 }
